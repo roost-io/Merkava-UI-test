@@ -1,0 +1,325 @@
+{
+  "site_url": "https://merkava.mrp.gov.il/giusp/index.html#/",
+  "site_type": "unknown",
+  "site_category": "general",
+  "test_name": "public_job_search_and_application_-_complete_user_journey",
+  "login_mechanisms": [
+    "site_navigation",
+    "content_browsing"
+  ],
+  "user_journeys": [
+    {
+      "workflow_type": "navigation_flow",
+      "path": [
+        "giusp"
+      ],
+      "success_rate": "discovered_site_navigation",
+      "scenario_priority": "medium",
+      "description": "General website navigation and content discovery"
+    }
+  ],
+  "proposed_scenarios": [
+    {
+      "scenario_name": "Discovered Workflow: Public Job Search and Application - Complete User Journey",
+      "description": "Comprehensive test covering the process of searching for public civil service jobs and starting the application via the official portal.",
+      "workflow_narrative": "A user enters the government jobs portal, selects the 'מעניין אותי' (interested in) combobox, chooses the 'למשרות פומביות לציבור הרחב' (public jobs for everyone) option, submits the job search, handles any immediate popups, views details for the first job result, and proceeds to apply.",
+      "playwright_implementation_guidance": [
+        "Use waitForSelector for combobox dropdown control to ensure correct timing.",
+        "Dismiss the information popup blocking results before interacting with job cards.",
+        "Validate navigation to each expected URL between steps.",
+        "Always use the all_selectors list provided for robust locator-fallback logic.",
+        "No OTP/2FA flow encountered—normal Playwright click/fill flow is sufficient."
+      ],
+      "test_type": "e2e_business_workflow",
+      "priority": "critical",
+      "business_goal": "Verify users can discover, view, and begin applying for public government jobs.",
+      "user_story": "As a citizen job seeker, I want to find and apply for public service positions so that I can participate in competitive government employment opportunities.",
+      "detailed_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to homepage",
+          "component": "Navigation",
+          "description": "Load homepage",
+          "expected_page_url": "https://merkava.mrp.gov.il/giusp/index.html#/",
+          "verification_point": "Page loaded",
+          "business_impact": "Site accessibility",
+          "selector": "page.goto('https://merkava.mrp.gov.il/giusp/index.html#/', { waitUntil: 'domcontentloaded' })",
+          "confidence": 100,
+          "based_on_interaction": true,
+          "all_selectors": []
+        },
+        {
+          "step_number": 2,
+          "action": "click",
+          "component": "Interest Combobox",
+          "description": "Click on the 'מעניין אותי' interest selector to open options.",
+          "expected_page_url": "https://merkava.mrp.gov.il/giusp/index.html#/",
+          "verification_point": "Interest options dropdown is visible",
+          "business_impact": "Workflow progress; ensures that user can define search filters.",
+          "selector": "page.getByRole('combobox', { name: 'מעניין אותי.... לא נבחר ערך. רשימת בחירה עם 2 אפשרויות' })",
+          "all_selectors": [
+            {
+              "selector": "page.getByRole('combobox', { name: 'מעניין אותי.... לא נבחר ערך. רשימת בחירה עם 2 אפשרויות' })",
+              "strategy": "roost_primary",
+              "confidence": 99,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('combobox', { name: /מעניין אותי\\.\\.\\.\\. לא נבחר ערך\\. רשימת בחירה עם 2 אפשרויות/ })",
+              "strategy": "aria_label_regex",
+              "confidence": 96,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('combobox', { name: /מעניין אותי\\.\\.\\.\\. לא נבחר ערך\\. רשימת בחירה עם 2 אפשרויות/ })",
+              "strategy": "role_name_regex",
+              "confidence": 95,
+              "is_unique": true
+            }
+          ],
+          "confidence": 99,
+          "based_on_interaction": true,
+          "web_component_parent": null,
+          "page_context": {
+            "suggested_page_class": "HomePage",
+            "page_url_pattern": "/"
+          },
+          "method_context": {
+            "suggested_method_name": "openInterestDropdown",
+            "action_type": "click"
+          }
+        },
+        {
+          "step_number": 3,
+          "action": "click",
+          "component": "Interest Dropdown Option",
+          "description": "Select the 'למשרות פומביות לציבור הרחב' option in the combobox list.",
+          "expected_page_url": "https://merkava.mrp.gov.il/giusp/index.html#/",
+          "verification_point": "Interest value selected",
+          "business_impact": "Workflow progresses with correct public job filter.",
+          "selector": "page.getByRole('option', { name: 'למשרות פומביות לציבור הרחב. אפשרות 2 מתוך' })",
+          "all_selectors": [
+            {
+              "selector": "page.getByRole('option', { name: 'למשרות פומביות לציבור הרחב. אפשרות 2 מתוך' })",
+              "strategy": "roost_primary",
+              "confidence": 99,
+              "is_unique": true
+            },
+            {
+              "selector": "page.locator('[role=\"listbox\"]').getByRole('option', { name: 'למשרות פומביות לציבור הרחב. אפשרות 2 מתוך 2' })",
+              "strategy": "portal_role_name",
+              "confidence": 98,
+              "is_unique": true
+            },
+            {
+              "selector": "page.locator('[role=\"listbox\"]').getByRole('option', { name: 'למשרות פומביות לציבור הרחב. אפשרות 2 מתוך 2' })",
+              "strategy": "portal_role_child_role",
+              "confidence": 98,
+              "is_unique": true
+            }
+          ],
+          "confidence": 99,
+          "based_on_interaction": true,
+          "web_component_parent": null,
+          "page_context": {
+            "suggested_page_class": "HomePage",
+            "page_url_pattern": "/"
+          },
+          "method_context": {
+            "suggested_method_name": "selectInterestOptionPublic",
+            "action_type": "click"
+          }
+        },
+        {
+          "step_number": 4,
+          "action": "click",
+          "component": "Search Button",
+          "description": "Click the 'חפש' (Search) button to view jobs.",
+          "expected_page_url": "https://merkava.mrp.gov.il/giusp/index.html#/",
+          "verification_point": "Jobs search is performed; results page loads.",
+          "business_impact": "Ensures user can submit public job search.",
+          "selector": "page.getByRole('button', { name: 'חפש' })",
+          "all_selectors": [
+            {
+              "selector": "page.getByRole('button', { name: 'חפש' })",
+              "strategy": "roost_primary",
+              "confidence": 99,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('button', { name: 'חפש', exact: true })",
+              "strategy": "aria_label_exact",
+              "confidence": 96,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('button', { name: 'חפש' })",
+              "strategy": "role_name",
+              "confidence": 95,
+              "is_unique": true
+            }
+          ],
+          "confidence": 99,
+          "based_on_interaction": true,
+          "web_component_parent": null,
+          "page_context": {
+            "suggested_page_class": "HomePage",
+            "page_url_pattern": "/"
+          },
+          "method_context": {
+            "suggested_method_name": "clickSearchButton",
+            "action_type": "click"
+          }
+        },
+        {
+          "step_number": 5,
+          "action": "click",
+          "component": "Info Popup Close Button",
+          "description": "Close the initial information popup blocking the jobs result list.",
+          "expected_page_url": "https://merkava.mrp.gov.il/giusp/index.html#/search-results?isPublic=true",
+          "verification_point": "Popup is dismissed; results table is accessible.",
+          "business_impact": "Guarantees table UI is accessible for interaction.",
+          "selector": "page.getByRole('button', { name: 'Close' })",
+          "all_selectors": [
+            {
+              "selector": "page.getByRole('button', { name: 'Close' })",
+              "strategy": "roost_primary",
+              "confidence": 99,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('button', { name: 'Close', exact: true })",
+              "strategy": "aria_label_exact",
+              "confidence": 96,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('button', { name: 'Close' })",
+              "strategy": "role_name",
+              "confidence": 95,
+              "is_unique": true
+            }
+          ],
+          "confidence": 99,
+          "based_on_interaction": true,
+          "web_component_parent": null,
+          "page_context": {
+            "suggested_page_class": "SearchResultsPage",
+            "page_url_pattern": "/search-results?isPublic=true"
+          },
+          "method_context": {
+            "suggested_method_name": "closeInfoPopup",
+            "action_type": "click"
+          }
+        },
+        {
+          "step_number": 6,
+          "action": "click",
+          "component": "First Job Card - פרטים נוספים",
+          "description": "Click 'פרטים נוספים' (More details) for the first job in the results.",
+          "expected_page_url": "https://merkava.mrp.gov.il/giusp/index.html#/search-results?isPublic=true",
+          "verification_point": "Job details modal or page is shown.",
+          "business_impact": "Shows job details necessary for user decision.",
+          "selector": "page.locator('#position-07268049').getByRole('link', { name: 'פרטים נוספים' })",
+          "all_selectors": [
+            {
+              "selector": "page.locator('#position-07268049').getByRole('link', { name: 'פרטים נוספים' })",
+              "strategy": "roost_primary",
+              "confidence": 99,
+              "is_unique": true
+            },
+            {
+              "selector": "page.locator('#position-07268049').getByRole('link', { name: 'פרטים נוספים' })",
+              "strategy": "parent_id_role",
+              "confidence": 82,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('link', { name: /פרטים נוספים/ })",
+              "strategy": "aria_label_regex",
+              "confidence": 78,
+              "is_unique": false
+            }
+          ],
+          "confidence": 99,
+          "based_on_interaction": true,
+          "web_component_parent": null,
+          "page_context": {
+            "suggested_page_class": "SearchResultsPage",
+            "page_url_pattern": "/search-results?isPublic=true"
+          },
+          "method_context": {
+            "suggested_method_name": "openFirstJobDetails",
+            "action_type": "click"
+          }
+        },
+        {
+          "step_number": 7,
+          "action": "click",
+          "component": "Job Application Button",
+          "description": "Click the 'הגשת מועמדות' (Apply) button to begin the application.",
+          "expected_page_url": "https://merkava.mrp.gov.il/giusp/index.html#/position/07268049",
+          "verification_point": "Redirect to login page or application form initiates.",
+          "business_impact": "Triggers the candidate application workflow.",
+          "selector": "page.getByRole('button', { name: 'הגשת מועמדות' })",
+          "all_selectors": [
+            {
+              "selector": "page.getByRole('button', { name: 'הגשת מועמדות' })",
+              "strategy": "roost_primary",
+              "confidence": 99,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('button', { name: /הגשת מועמדות/ })",
+              "strategy": "role_name_regex",
+              "confidence": 95,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByText('הגשת מועמדות')",
+              "strategy": "text",
+              "confidence": 88,
+              "is_unique": true
+            }
+          ],
+          "confidence": 99,
+          "based_on_interaction": true,
+          "web_component_parent": null,
+          "page_context": {
+            "suggested_page_class": "JobDetailsPage",
+            "page_url_pattern": "/position/07268049"
+          },
+          "method_context": {
+            "suggested_method_name": "beginJobApplication",
+            "action_type": "click"
+          }
+        }
+      ],
+      "expected_results": [
+        "User completes public job search workflow",
+        "No unexpected popups interrupt the flow after job selection",
+        "Redirect to login or application flow upon applying"
+      ],
+      "edge_cases_to_test": [
+        "Simulated slow network (ensure selectors are still stable and timing is handled)",
+        "User refreshes after closing the popup before clicking job details",
+        "Popup close fails or is missing—test fails gracefully"
+      ],
+      "data_requirements": [
+        "Valid public job postings must exist in result list",
+        "No site-wide maintenance lockouts during test"
+      ],
+      "prerequisites": [
+        "Site accessible and responsive",
+        "Test runner IP allowed by the site's firewall"
+      ],
+      "auth_required": false,
+      "starting_url": null
+    }
+  ],
+  "login_completion_state": "successful",
+  "analysis_timestamp": "2026-06-14T15:23:14.523736",
+  "confidence_score": 0.5,
+  "auth_required": false,
+  "starting_url": null
+}

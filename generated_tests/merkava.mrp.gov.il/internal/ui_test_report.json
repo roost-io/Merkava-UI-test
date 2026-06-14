@@ -1,0 +1,117 @@
+{
+  "login_scenario": "Skipped",
+  "workflow_completed": true,
+  "workflow_result": "PASS",
+  "workflow_error": "",
+  "login_agent_activity_summary": "Not available",
+  "user_scenario_agent_activity_summary": [
+    "The agent successfully executed the full user scenario for applying to a public civil service position on the government jobs portal. It began by navigating to the main website, located and clicked the '\u05de\u05e2\u05e0\u05d9\u05d9\u05df \u05d0\u05d5\u05ea\u05d9' (I'm Interested) combobox, selected '\u05de\u05e9\u05e8\u05d5\u05ea \u05e4\u05d5\u05de\u05d1\u05d9\u05d5\u05ea \u05dc\u05e6\u05d9\u05d1\u05d5\u05e8 \u05d4\u05e8\u05d7\u05d1' (Public Jobs), and initiated a job search via the '\u05d7\u05e4\u05e9' (Search) button. Upon search completion, the agent closed a popup overlay for improved access to the results, proceeded to the first job listing, accessed its detailed view via '\u05e4\u05e8\u05d8\u05d9\u05dd \u05e0\u05d5\u05e1\u05e4\u05d9\u05dd' (More Details), and clicked '\u05d4\u05d2\u05e9\u05ea \u05de\u05d5\u05e2\u05de\u05d3\u05d5\u05ea' (Apply) to begin the application process. The flow terminated at the authentication redirect, marking the scenario's logical completion."
+  ],
+  "generated_files": {
+    "feature_files": [],
+    "json_files": []
+  },
+  "scenarios": {},
+  "token_usage": {
+    "total": {
+      "input": 353937,
+      "output": 15584,
+      "total": 369521,
+      "cost": 0.471202,
+      "cached_input": 240896
+    },
+    "sessions": {
+      "main_execution": {
+        "type": "root",
+        "input": 0,
+        "output": 0,
+        "total": 0,
+        "cost": 0.0,
+        "cached_input": 0,
+        "call_count": 0,
+        "start_time": 1781450453.321161,
+        "end_time": 1781450809.6241581,
+        "duration": 356.30299711227417
+      },
+      "extraction_agent": {
+        "type": "auto_created",
+        "input": 104426,
+        "output": 2488,
+        "total": 106914,
+        "cost": 0.155604,
+        "cached_input": 48768,
+        "call_count": 7,
+        "start_time": 1781450478.9776764,
+        "end_time": null,
+        "duration": null
+      },
+      "scenario_llm": {
+        "type": "auto_created",
+        "input": 5400,
+        "output": 3104,
+        "total": 8504,
+        "cost": 0.035632,
+        "cached_input": 0,
+        "call_count": 1,
+        "start_time": 1781450593.5288773,
+        "end_time": null,
+        "duration": null
+      },
+      "pom_gen_standalone_analyzer": {
+        "type": "test_generation",
+        "input": 53516,
+        "output": 1907,
+        "total": 55423,
+        "cost": 0.054704,
+        "cached_input": 45056,
+        "call_count": 6,
+        "start_time": 1781450594.581083,
+        "end_time": null,
+        "duration": null
+      },
+      "llm_call": {
+        "type": "auto_created",
+        "input": 11137,
+        "output": 1271,
+        "total": 12408,
+        "cost": 0.032442,
+        "cached_input": 0,
+        "call_count": 2,
+        "start_time": 1781450616.3383658,
+        "end_time": null,
+        "duration": null
+      },
+      "test_gen_pom_public_job_search_and_application___complete_user_journey": {
+        "type": "test_generation",
+        "input": 76618,
+        "output": 1345,
+        "total": 77963,
+        "cost": 0.067036,
+        "cached_input": 64640,
+        "call_count": 7,
+        "start_time": 1781450619.6103349,
+        "end_time": null,
+        "duration": null
+      },
+      "code_repair_public_job_search_and_application___complete_user_journey_pom.noauth.spec.js": {
+        "type": "code_repair",
+        "input": 102840,
+        "output": 5469,
+        "total": 108309,
+        "cost": 0.125784,
+        "cached_input": 82432,
+        "call_count": 8,
+        "start_time": 1781450651.8126314,
+        "end_time": 1781450809.5315394,
+        "duration": 157.71890807151794
+      }
+    },
+    "provider": "azure_open_ai",
+    "model": "gpt-4.1",
+    "timestamp": "2026-06-14T15:26:49.624425",
+    "cache_statistics": {
+      "total_cached_tokens": 240896,
+      "cache_hit_rate_percent": 68.1
+    }
+  }
+}
