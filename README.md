@@ -1,12 +1,16 @@
 # Merkava UI Test
 
-Playwright UI test for applying to a public job on the Israeli Civil Service
-Commission jobs portal (נציבות שירות המדינה).
+Playwright UI test for searching and applying to a public job on the Israeli
+Civil Service Commission jobs portal (נציבות שירות המדינה).
+
+- **Application base URL:** https://merkava.mrp.gov.il/giusp/index.html#/
 
 ## Scenario
 
-This test automates the flow of finding and applying for the first available
-public job listing on the Civil Service Commission's jobs site.
+**Public Job Search and Application — Complete User Journey**
+
+End-to-end test covering the process of searching for public civil service jobs
+and starting the application via the official portal.
 
 ### Steps (עברית)
 
@@ -20,21 +24,46 @@ public job listing on the Civil Service Commission's jobs site.
 ### Steps (English)
 
 1. Open the Civil Service Commission jobs site.
-2. Click **"מעניין אותי"** (Interesting to me).
+2. Click **"מעניין אותי"** (Interesting to me) to open the options.
 3. Select **"משרות פומביות לציבור הרחב"** (Public jobs for the general public).
-4. Click **"חיפוש"** (Search).
+4. Click **"חיפוש"** (Search) to view jobs.
 5. Open **"פרטים נוספים"** (More details) of the first job in the results.
-6. Click **"הגשת מועמדות"** (Submit application).
+6. Click **"הגשת מועמדות"** (Submit application) to begin the application.
 
-## Running the test
+### Expected results
+
+- The public job search workflow completes successfully.
+- No unexpected popups interrupt the flow after selecting a job.
+- Applying redirects to the login / application flow.
+
+## Test suite
+
+The generated Playwright tests live under
+[`generated_tests/merkava.mrp.gov.il/playwright_tests`](generated_tests/merkava.mrp.gov.il/playwright_tests).
+
+```
+playwright_tests/
+├── README.md                  # suite-specific instructions
+├── scenarios/                 # scenario definitions (.json) and .feature files
+├── pom_tests/                 # Page Object Model based tests
+│   └── pom/                   # BasePage, HomePage, SearchResultsPage, JobDetailsPage
+└── tests/                     # Playwright config and package.json
+```
+
+## Running the tests
 
 ```bash
+cd generated_tests/merkava.mrp.gov.il/playwright_tests/pom_tests
+cp .env.template .env
 npm install
 npx playwright test
 ```
 
-To run in headed mode (watch the browser):
+View the HTML report after a run:
 
 ```bash
-npx playwright test --headed
+npx playwright show-report
 ```
+
+See the suite's own [README](generated_tests/merkava.mrp.gov.il/playwright_tests/README.md)
+for full details.

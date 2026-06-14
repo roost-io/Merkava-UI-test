@@ -1,0 +1,148 @@
+{
+  "metadata_version": "1.0",
+  "created_at": "2026-06-14T15:18:46.756425",
+  "last_updated": "2026-06-14T15:26:49.645145",
+  "site_url": "https://merkava.mrp.gov.il/giusp/index.html#",
+  "pom_files": [
+    {
+      "url": "",
+      "file_name": "JobDetailsPage.js",
+      "file_path": "D:\\Merkava-UI-Test\\generated_tests\\merkava.mrp.gov.il\\playwright_tests\\pom_tests\\pom\\JobDetailsPage.js"
+    }
+  ],
+  "Login_File": {
+    "name": null,
+    "path": null,
+    "hash": null,
+    "agent_workflow_completed": false,
+    "agent_workflow_file_path": null,
+    "agent_interaction_file_path": null,
+    "agent_activity_summary": null,
+    "agent_activity_error": null,
+    "agent_activity_outcome": null,
+    "agent_recommendation": null,
+    "agent_completion_level": null,
+    "agent_steps_completed": null,
+    "execution_flow_file_path": null,
+    "systematic_selectors_file_path": null,
+    "scenario_name": null,
+    "scenario_file_path": null,
+    "test_generated": false,
+    "test_generation_error": null,
+    "test_file_path": null,
+    "test_executed_success": null,
+    "test_execution_error": null,
+    "pom_test_name": null,
+    "pom_test_file_path": null,
+    "pom_test_executed_success": null,
+    "pom_test_execution_error": null,
+    "pom_files": null
+  },
+  "User_Scenarios_File": [
+    {
+      "name": "job-search.txt",
+      "path": "D:\\Merkava-UI-Test\\job-search.txt",
+      "hash": "220d73191cc9c7cfb3fc4153727ff32d5a045259626d35a3cf5a4143f72d199f",
+      "agent_workflow_completed": true,
+      "agent_workflow_file_path": "D:\\var\\tmp\\Roost\\RoostGPT\\roostui-test-jobsearch\\1781450437\\temp_info\\merkava.mrp.gov.il\\extracted_data\\interaction_data_593894fa1269df0b20515be58fd6a76d7f9b6c7d48583cddc8302761f2051ccd.json",
+      "agent_activity_summary": [
+        "The agent successfully executed the full user scenario for applying to a public civil service position on the government jobs portal. It began by navigating to the main website, located and clicked the 'מעניין אותי' (I'm Interested) combobox, selected 'משרות פומביות לציבור הרחב' (Public Jobs), and initiated a job search via the 'חפש' (Search) button. Upon search completion, the agent closed a popup overlay for improved access to the results, proceeded to the first job listing, accessed its detailed view via 'פרטים נוספים' (More Details), and clicked 'הגשת מועמדות' (Apply) to begin the application process. The flow terminated at the authentication redirect, marking the scenario's logical completion."
+      ],
+      "agent_activity_error": [
+        "There were no errors, missteps, or recovery actions required throughout the execution. All elements were successfully located and interacted with on the first attempt at each step."
+      ],
+      "agent_activity_outcome": [
+        "The agent achieved the scenario's final goal by progressing through all specified steps: opening the jobs portal, filtering for public jobs, searching, viewing job details, and reaching the application submission process. The scenario's requirements were fully met."
+      ],
+      "agent_recommendation": "No immediate corrective action is necessary. For future runs, consider verifying post-authentication workflows if end-to-end validation of the candidate submission process is required. Regularly verify selector stability for UI consistency.",
+      "agent_completion_level": "complete",
+      "agent_steps_completed": null,
+      "execution_flow_file_path": "D:\\var\\tmp\\Roost\\RoostGPT\\roostui-test-jobsearch\\1781450437\\temp_info\\merkava.mrp.gov.il\\extracted_data\\site_analysis_execution_flow_5b7a805ed318a21e9ab76fef63c29223979239830f0e19a027f5f7bb691a759f.json",
+      "systematic_selectors_file_path": "D:\\var\\tmp\\Roost\\RoostGPT\\roostui-test-jobsearch\\1781450437\\temp_info\\merkava.mrp.gov.il\\extracted_data\\selectors\\systematic_selectors_5b7a805ed318a21e9ab76fef63c29223979239830f0e19a027f5f7bb691a759f.json",
+      "scenario_analysis_result_file_path": "D:\\var\\tmp\\Roost\\RoostGPT\\roostui-test-jobsearch\\1781450437\\temp_info\\merkava.mrp.gov.il\\extracted_data\\user_scenario_593894fa1269df0b20515be58fd6a76d7f9b6c7d48583cddc8302761f2051ccd.json",
+      "scenario_name": "public_job_search_and_application_-_complete_user_journey",
+      "scenario_file_path": "scenarios\\public_job_search_and_application_-_complete_user.json",
+      "feature_file_path": "scenarios\\features\\Discovered_Workflow_Public_Job_Search_and_Applicat.feature",
+      "feature_file_name": "Discovered_Workflow_Public_Job_Search_and_Applicat.feature",
+      "test_generated": true,
+      "test_generation_error": null,
+      "test_name": "public_job_search_and_application___complete_user_journey_pom.noauth.spec.js",
+      "test_file_path": "pom_tests\\public_job_search_and_application___complete_user_journey_pom.noauth.spec.js",
+      "test_execution_error": null,
+      "test_executed_success": true,
+      "pom_test_name": "public_job_search_and_application___complete_user_journey_pom.noauth.spec.js",
+      "pom_test_file_path": "pom_tests\\public_job_search_and_application___complete_user_journey_pom.noauth.spec.js",
+      "pom_test_executed_success": true,
+      "pom_test_execution_error": null,
+      "pom_files": [
+        {
+          "url": "",
+          "file_name": "JobDetailsPage.js",
+          "file_path": "D:\\Merkava-UI-Test\\generated_tests\\merkava.mrp.gov.il\\playwright_tests\\pom_tests\\pom\\JobDetailsPage.js"
+        }
+      ]
+    }
+  ],
+  "Exploration_Scenarios": [],
+  "Discovered_Workflows": [],
+  "explore_focus_areas": [],
+  "Token_Usage": {
+    "cumulative": {
+      "input_tokens": 353937,
+      "output_tokens": 15584,
+      "cached_input_tokens": 240896,
+      "total_tokens": 369521,
+      "total_cost_usd": 0.471202
+    },
+    "runs": [
+      {
+        "run_type": "generate",
+        "timestamp": "2026-06-14T15:26:49.624425",
+        "provider": "azure_open_ai",
+        "model": "gpt-4.1",
+        "input_tokens": 353937,
+        "output_tokens": 15584,
+        "cached_input_tokens": 240896,
+        "total_tokens": 369521,
+        "cost_usd": 0.471202,
+        "sessions": {
+          "main_execution": {
+            "input": 0,
+            "output": 0,
+            "cost": 0.0
+          },
+          "extraction_agent": {
+            "input": 104426,
+            "output": 2488,
+            "cost": 0.155604
+          },
+          "scenario_llm": {
+            "input": 5400,
+            "output": 3104,
+            "cost": 0.035632
+          },
+          "pom_gen_standalone_analyzer": {
+            "input": 53516,
+            "output": 1907,
+            "cost": 0.054704
+          },
+          "llm_call": {
+            "input": 11137,
+            "output": 1271,
+            "cost": 0.032442
+          },
+          "test_gen_pom_public_job_search_and_application___complete_user_journey": {
+            "input": 76618,
+            "output": 1345,
+            "cost": 0.067036
+          },
+          "code_repair_public_job_search_and_application___complete_user_journey_pom.noauth.spec.js": {
+            "input": 102840,
+            "output": 5469,
+            "cost": 0.125784
+          }
+        }
+      }
+    ]
+  }
+}
